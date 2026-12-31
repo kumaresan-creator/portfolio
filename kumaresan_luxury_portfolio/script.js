@@ -1,0 +1,7 @@
+const menuToggle=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.nav');
+menuToggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'✕':'☰';});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+const roles=['the web.','creative ideas.','wildlife stories.'];let roleIndex=0,charIndex=0,deleting=false;const typed=document.getElementById('typed-role');
+function typeRole(){const word=roles[roleIndex];typed.textContent=word.substring(0,charIndex);if(!deleting&&charIndex<word.length){charIndex++;setTimeout(typeRole,105);}else if(deleting&&charIndex>0){charIndex--;setTimeout(typeRole,55);}else{deleting=!deleting;if(!deleting)roleIndex=(roleIndex+1)%roles.length;setTimeout(typeRole,deleting?1150:250);}}typeRole();
+if('IntersectionObserver'in window){const observer=new IntersectionObserver((entries,obs)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');obs.unobserve(entry.target);}});},{threshold:.12});document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=`${Math.min(i%4,3)*90}ms`;observer.observe(el);});}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
